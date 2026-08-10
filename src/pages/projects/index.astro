@@ -1,0 +1,217 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Projects | AgileSquirrel"
+  description="Selected engineering projects spanning embedded systems, enterprise software, cloud architecture and intelligent applications."
+>
+
+  <main class="projects-page">
+
+    <!-- Page Introduction -->
+    <section class="projects-intro">
+      <p class="section-label">Selected Work</p>
+
+      <h1>Projects</h1>
+
+      <p class="intro-text">
+        A collection of engineering work, projects and experiments that
+        reflect my journey across industrial systems, embedded engineering,
+        enterprise software, cloud architecture and emerging technologies.
+      </p>
+    </section>
+
+
+    <!-- Project List -->
+    <section class="project-list">
+
+      <!-- 4-AC Controller -->
+      <article class="project-card">
+
+        <div class="project-card-content">
+
+          <p class="project-category">
+            Embedded Systems · Energy Efficiency · 2006–07
+          </p>
+
+          <h2>4-AC Intelligent Controller</h2>
+
+          <p>
+            An embedded control system designed to optimize the operation of
+            air-conditioning units in telecom switch rooms by responding to
+            room temperature, AC availability and operating priorities.
+          </p>
+
+          <p>
+            The project combined electronics, microcontroller programming,
+            AC control, monitoring and PC-based communication to reduce
+            unnecessary energy consumption and distribute operating hours
+            across available AC units.
+          </p>
+
+          <a href="/projects/ac-controller" class="project-link">
+            Explore Project →
+          </a>
+
+        </div>
+
+        <div class="project-card-meta">
+          <span>89C51</span>
+          <span>C</span>
+          <span>Embedded Systems</span>
+          <span>Energy Optimization</span>
+        </div>
+
+      </article>
+
+
+      <!-- Future Project Placeholder -->
+      <article class="project-card project-card-future">
+
+        <div class="project-card-content">
+
+          <p class="project-category">
+            Cloud · Data Engineering
+          </p>
+
+          <h2>More Projects Coming</h2>
+
+          <p>
+            This portfolio will gradually grow as I document selected work,
+            architecture decisions, AWS solutions, data engineering projects
+            and experiments with AI and intelligent applications.
+          </p>
+
+        </div>
+
+        <div class="project-card-meta">
+          <span>AWS</span>
+          <span>Data</span>
+          <span>AI</span>
+          <span>Architecture</span>
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+</MainLayout>
+
+
+<style>
+  .projects-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-xxl) 0;
+  }
+
+  .projects-intro {
+    padding-bottom: var(--space-lg);
+  }
+
+  .section-label {
+    margin: 0 0 var(--space-sm);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+
+  h1 {
+    margin: 0 0 var(--space-md);
+    font-size: clamp(3rem, 6vw, 4.8rem);
+    line-height: 1.05;
+  }
+
+  .intro-text {
+    max-width: 780px;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+  }
+
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .project-card {
+    padding: var(--space-xl);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+  }
+
+  .project-card-content {
+    max-width: 850px;
+  }
+
+  .project-category {
+    margin: 0 0 var(--space-sm);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-orange);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-md);
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .project-card p {
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+  }
+
+  .project-link {
+    display: inline-block;
+    margin-top: var(--space-md);
+    font-weight: 700;
+    color: var(--color-green);
+    text-decoration: none;
+  }
+
+  .project-link:hover {
+    text-decoration: underline;
+  }
+
+  .project-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: var(--space-lg);
+  }
+
+  .project-card-meta span {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+  }
+
+  .project-card-future {
+    opacity: 0.85;
+  }
+
+  @media (max-width: 768px) {
+    .projects-page {
+      padding: var(--space-xl) 1.25rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    .project-card {
+      padding: var(--space-lg);
+    }
+  }
+</style>

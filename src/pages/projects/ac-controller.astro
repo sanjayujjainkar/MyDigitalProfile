@@ -1,0 +1,390 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="4-AC Intelligent Controller | AgileSquirrel"
+  description="An embedded control system developed for optimizing air-conditioning in telecom switch rooms."
+>
+
+  <main class="project-page">
+
+    <!-- Hero -->
+    <section class="project-hero">
+      <p class="eyebrow">Embedded Systems · 2006–07</p>
+
+      <h1>4-AC Intelligent Controller</h1>
+
+      <p class="intro">
+        An embedded control system designed to optimize the operation of
+        air-conditioning units in telecom switch rooms.
+      </p>
+    </section>
+
+
+    <!-- Challenge -->
+    <section class="project-section">
+      <p class="section-label">The Challenge</p>
+
+      <h2>Maintaining temperature without unnecessary energy consumption</h2>
+
+      <p>
+        Telecom switch rooms contain electronic equipment that operates
+        continuously and generates significant heat. Maintaining the required
+        room temperature is therefore essential for the reliable operation of
+        switches, controllers and other electronic systems.
+      </p>
+
+      <p>
+        Air-conditioning was consequently a significant operating cost.
+        The challenge was to maintain the required temperature while avoiding
+        unnecessary operation of all four AC units and distributing the
+        operating load across the available systems.
+      </p>
+    </section>
+
+
+    <!-- Solution -->
+    <section class="project-section">
+      <p class="section-label">The Solution</p>
+
+      <h2>Temperature-driven control of four AC units</h2>
+
+      <p>
+        The 4-AC Controller continuously monitored room temperature and
+        determined how many AC units were required to maintain the desired
+        operating range.
+      </p>
+
+      <p>
+        When an AC needed to be started, the controller considered the
+        configured priority and the availability of a healthy phase voltage
+        before selecting the unit.
+      </p>
+
+      <p>
+        The four ACs were also operated in a round-robin sequence,
+        distributing operating hours across the available units rather than
+        continuously relying on the same AC.
+      </p>
+
+      <p>
+        The solution was initially developed around an 8-bit 89C51
+        microcontroller and was subsequently replicated on a Renesas
+        16-bit microcontroller platform.
+      </p>
+    </section>
+
+
+    <!-- Architecture -->
+    <section class="project-section architecture-section">
+      <p class="section-label">How It Worked</p>
+
+      <h2>System Architecture</h2>
+
+      <p>
+        The controller combined temperature sensing, embedded control logic,
+        AC switching, monitoring and PC-based communication into a single
+        control system.
+      </p>
+
+      <figure class="architecture-figure">
+
+        <img
+          src="/images/projects/ac-controller/ac-controller-system-architecture.png"
+          alt="Conceptual system architecture of the 4-AC Intelligent Controller"
+        />
+
+        <figcaption>
+          Conceptual / Reference Representation — Original Project: 2006–07
+        </figcaption>
+
+      </figure>
+    </section>
+
+
+    <!-- Engineering Contribution -->
+    <section class="project-section">
+      <p class="section-label">Engineering Contribution</p>
+
+      <h2>Across electronics, embedded software and PC integration</h2>
+
+      <div class="contribution-grid">
+
+        <article>
+          <h3>Electronics & Power</h3>
+          <ul>
+            <li>Designed electronics and power-supply circuitry.</li>
+            <li>Worked with 240V AC to low-voltage DC conversion.</li>
+            <li>Designed analog and digital circuits.</li>
+            <li>Implemented relay-based AC start/stop control.</li>
+            <li>Worked with electrical isolation between systems.</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Embedded Software</h3>
+          <ul>
+            <li>Microcontroller programming in C.</li>
+            <li>LCD and 7-segment display programming.</li>
+            <li>Real-Time Clock interfacing.</li>
+            <li>Keyboard sensing and alarm monitoring.</li>
+            <li>Fault data logging.</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Communication & PC Application</h3>
+          <ul>
+            <li>RS-232 serial communication between controller and PC.</li>
+            <li>Retrieved and displayed AC parameters.</li>
+            <li>Developed a Java Swing-based PC interface.</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Engineering & Delivery</h3>
+          <ul>
+            <li>Testing and troubleshooting.</li>
+            <li>Technical documentation.</li>
+            <li>Support during deployment and sales activities.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- Result -->
+    <section class="project-section">
+      <p class="section-label">Result</p>
+
+      <h2>Optimizing AC operation</h2>
+
+      <p>
+        The controller enabled more optimum use of the four AC units by
+        operating only the required number of units and distributing
+        operating time across the available systems.
+      </p>
+
+      <p>
+        This helped reduce unnecessary air-conditioning energy consumption
+        and operating costs in telecom switch-room environments.
+      </p>
+
+      <p>
+        The system was deployed in telecom environments including
+        BSNL, Vodafone, IDEA and Bharti Telecom.
+      </p>
+    </section>
+
+
+    <!-- Learning -->
+    <section class="project-section learning-section">
+      <p class="section-label">What I Learned</p>
+
+      <h2>Connecting physical systems with technology</h2>
+
+      <p>
+        This project gave me hands-on experience across electronics,
+        embedded systems and software. I contributed to the design of the
+        power-supply circuit, relay-based AC control, microcontroller
+        programming in C, LCD and memory interfacing, and electrical
+        isolation between systems.
+      </p>
+
+      <p>
+        Coming from an earlier background in boiler inspection and energy
+        auditing, I was already interested in identifying and reducing
+        energy losses. The 4-AC Controller showed me how technology could be
+        applied directly to an energy-efficiency problem.
+      </p>
+
+      <p>
+        It reinforced an idea that has stayed with me: careful observation
+        of an engineering problem, combined with appropriate technology,
+        can turn an operational inefficiency into an opportunity for
+        improvement.
+      </p>
+    </section>
+
+
+    <!-- Footer navigation -->
+    <section class="project-navigation">
+
+      <a href="/journey" class="back-link">
+        ← Back to Journey
+      </a>
+
+    </section>
+
+  </main>
+
+</MainLayout>
+
+
+<style>
+
+  .project-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px 100px;
+  }
+
+  .project-page > section {
+    padding: 0;
+}
+
+  .project-hero {
+    max-width: 850px;
+    margin-bottom: 70px;
+  }
+
+  .eyebrow,
+  .section-label {
+    color: var(--color-accent);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .project-hero h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05;
+    margin: 0 0 28px;
+  }
+
+  .intro {
+    font-size: 1.35rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    max-width: 760px;
+  }
+
+  .project-section {
+    margin-bottom: 70px;
+  }
+
+  .project-section h2 {
+    font-size: clamp(1.9rem, 3vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0 0 24px;
+    max-width: 850px;
+  }
+
+  .project-section p {
+    max-width: 820px;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+  }
+
+  .architecture-section {
+    text-align: center;
+  }
+
+  .architecture-section .section-label, .architecture-section h2 {
+    text-align: left;
+} 
+
+  .architecture-section > p:not(.section-label) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .architecture-figure {
+    margin: 55px auto 0;
+  }
+
+  .architecture-figure img {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  .architecture-figure figcaption {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .contribution-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 45px;
+  }
+
+  .contribution-grid article {
+    padding: 30px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+  }
+
+  .contribution-grid h3 {
+    margin: 0 0 18px;
+    font-size: 1.25rem;
+  }
+
+  .contribution-grid ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .contribution-grid li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .learning-section {
+    padding-top: 20px;
+  }
+
+  .project-navigation {
+    border-top: 1px solid var(--color-border);
+    padding-top: 35px;
+  }
+
+  .back-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 700px) {
+
+    .project-page {
+      padding: 55px 20px 70px;
+    }
+
+    .project-hero {
+      margin-bottom: 75px;
+    }
+
+    .project-section {
+      margin-bottom: 75px;
+    }
+
+    .contribution-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-hero h1 {
+      font-size: 3rem;
+    }
+
+  }
+
+</style>
