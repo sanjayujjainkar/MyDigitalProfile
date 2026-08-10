@@ -1,0 +1,39 @@
+---
+import type { JourneyItem } from "../../data/journey";
+
+interface Props {
+  items: JourneyItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="timeline">
+
+  {
+    items.map((item, index) => (
+      <article class:list={["timeline-item", { reverse: index % 2 !== 0 }]}>
+
+        <div class="timeline-marker">
+          <span></span>
+        </div>
+
+        <div class="timeline-content">
+
+          {item.theme && (
+            <p class="timeline-theme">
+              {item.theme}
+            </p>
+          )}
+
+          <h3>{item.title}</h3>
+
+          <p>{item.description}</p>
+
+        </div>
+
+      </article>
+    ))
+  }
+
+</div>

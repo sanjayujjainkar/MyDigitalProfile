@@ -1,0 +1,542 @@
+/* ===========================================================
+   AgileSquirrel Global Styles
+   =========================================================== */
+
+   @import "./variables.css";
+
+   /* ---------- Reset ---------- */
+   
+   *,
+   *::before,
+   *::after {
+       box-sizing: border-box;
+   }
+   
+   html {
+       scroll-behavior: smooth;
+   }
+   
+   body {
+       margin: 0;
+       padding: 0;
+   
+       font-family: var(--font-body);
+       font-size: var(--text-md);
+       line-height: 1.7;
+   
+       color: var(--color-text);
+       background: var(--color-background);
+   
+       -webkit-font-smoothing: antialiased;
+       -moz-osx-font-smoothing: grayscale;
+   }
+   
+   /* ---------- Typography ---------- */
+   
+   h1,
+   h2,
+   h3,
+   h4,
+   h5,
+   h6 {
+       margin-top: 0;
+       margin-bottom: var(--space-md);
+   
+       font-family: var(--font-heading);
+       font-weight: 700;
+       line-height: 1.2;
+   
+       color: var(--color-text);
+   }
+   
+   h1 {
+       font-size: var(--text-3xl);
+   }
+   
+   h2 {
+       font-size: var(--text-2xl);
+   }
+   
+   h3 {
+       font-size: var(--text-xl);
+   }
+   
+   p {
+       margin-top: 0;
+       margin-bottom: var(--space-md);
+   
+       color: var(--color-text-light);
+   }
+   
+   /* ---------- Links ---------- */
+   
+   a {
+       color: inherit;
+       text-decoration: none;
+       transition: color 0.25s ease;
+   }
+   
+   a:hover {
+       color: var(--color-primary);
+   }
+   
+   /* ---------- Images ---------- */
+   
+   img {
+       display: block;
+       max-width: 100%;
+       height: auto;
+   }
+   
+   /* ---------- Lists ---------- */
+   
+   ul,
+   ol {
+       margin: 0;
+       padding: 0;
+       list-style: none;
+   }
+   
+   /* ---------- Layout ---------- */
+   
+   .container {
+       width: min(92%, var(--container-width));
+       margin-inline: auto;
+   }
+   
+   /* ---------- Sections ---------- */
+   
+   section {
+       padding: var(--space-xxl) 0;
+   }
+   
+   /* ---------- Buttons ---------- */
+   
+   button {
+       font: inherit;
+       cursor: pointer;
+   }
+   
+   /* ---------- Selection ---------- */
+   
+   ::selection {
+       background: var(--color-primary);
+       color: white;
+   }
+
+
+
+   /* =========================================
+   Header
+========================================= */
+
+.site-header {
+
+    background: white;
+
+    border-bottom: 1px solid var(--color-border);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+}
+
+.header-container {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 1rem 0;
+
+}
+
+.logo {
+
+    font-size: 1.4rem;
+
+    font-weight: 700;
+
+}
+
+.logo span {
+
+    color: var(--color-primary);
+
+}
+
+.nav-links {
+
+    display: flex;
+
+    gap: 2rem;
+
+}
+
+.nav-links a {
+
+    font-weight: 500;
+
+}
+
+.nav-links a:hover {
+
+    color: var(--color-primary);
+
+}
+
+/* =========================================
+   Hero
+========================================= */
+
+.hero {
+
+    padding: 5rem 0;
+
+}
+
+.hero-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 4rem;
+
+}
+
+.hero-tag {
+
+    color: var(--color-primary);
+
+    font-weight: 600;
+
+    margin-bottom: .5rem;
+
+}
+
+.hero-description {
+
+    max-width: 600px;
+
+    margin-bottom: 2rem;
+
+}
+
+.primary-button {
+
+    display: inline-block;
+
+    background: var(--color-primary);
+
+    color: white;
+
+    padding: .9rem 1.8rem;
+
+    border-radius: 8px;
+
+    transition: .25s;
+
+}
+
+.primary-button:hover {
+
+    background: var(--color-secondary);
+
+    color: white;
+
+}
+
+.hero-image {
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+.image-placeholder {
+
+    width: 380px;
+
+    height: 380px;
+
+    border-radius: 20px;
+
+    background: var(--color-surface);
+
+    border: 2px dashed var(--color-border);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 5rem;
+
+    color: var(--color-primary);
+
+}
+
+.image-placeholder p {
+
+    font-size: .9rem;
+
+    margin-top: 1rem;
+
+}
+
+/* =========================================
+   Footer
+========================================= */
+
+.site-footer {
+
+    border-top: 1px solid var(--color-border);
+
+    text-align: center;
+
+    padding: 2rem 0;
+
+    color: var(--color-text-light);
+
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 768px) {
+
+    .header-container {
+
+        flex-direction: column;
+
+        gap: 1rem;
+
+    }
+
+    .nav-links {
+
+        gap: 1rem;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+    .hero-grid {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+    }
+
+    .hero-description {
+
+        margin-inline: auto;
+
+    }
+
+}
+
+
+/* =========================================
+   Journey
+========================================= */
+
+.page-intro {
+    padding: 5rem 0 3rem;
+}
+
+.section-label {
+    margin-bottom: 0.75rem;
+
+    color: var(--color-primary);
+
+    font-weight: 600;
+}
+
+.page-intro h1 {
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+}
+
+.page-intro-text {
+    max-width: 720px;
+
+    font-size: var(--text-lg);
+}
+
+
+/* =========================================
+   Timeline
+========================================= */
+
+.journey-section {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.timeline {
+    position: relative;
+
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    padding: 2rem 0;
+}
+
+
+/* Central line */
+
+.timeline::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    left: 50%;
+
+    width: 1px;
+
+    background: var(--color-border);
+
+    transform: translateX(-50%);
+}
+
+
+.timeline-item {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 180px;
+}
+
+
+/* Marker */
+
+.timeline-marker {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 16px;
+    height: 16px;
+
+    border: 3px solid var(--color-background);
+
+    border-radius: 50%;
+
+    background: var(--color-primary);
+
+    box-shadow: 0 0 0 1px var(--color-primary);
+
+    transform: translateX(-50%);
+
+    z-index: 2;
+}
+
+
+/* Content */
+
+.timeline-content {
+    width: calc(100% - 3rem);
+
+    padding-bottom: 3rem;
+}
+
+
+.timeline-item:not(.reverse) .timeline-content {
+    grid-column: 1;
+
+    text-align: right;
+
+    padding-right: 3rem;
+}
+
+
+.timeline-item.reverse .timeline-content {
+    grid-column: 2;
+
+    padding-left: 3rem;
+}
+
+
+.timeline-theme {
+    margin-bottom: 0.5rem;
+
+    color: var(--color-accent);
+
+    font-size: var(--text-sm);
+
+    font-weight: 600;
+}
+
+
+.timeline-content h3 {
+    margin-bottom: 0.75rem;
+}
+
+
+.timeline-content p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Responsive Timeline
+========================================= */
+
+@media (max-width: 768px) {
+
+    .page-intro {
+        padding: 3.5rem 0 2rem;
+    }
+
+    .timeline::before {
+        left: 8px;
+    }
+
+    .timeline-item {
+        display: block;
+
+        min-height: auto;
+
+        padding-left: 2.5rem;
+    }
+
+    .timeline-marker {
+        left: 8px;
+    }
+
+    .timeline-content,
+    .timeline-item:not(.reverse) .timeline-content,
+    .timeline-item.reverse .timeline-content {
+        width: 100%;
+
+        padding: 0 0 3rem;
+
+        text-align: left;
+    }
+
+}

@@ -1,0 +1,83 @@
+/* ===========================================================
+   AgileSquirrel Design Tokens
+   Version : 1.0
+   =========================================================== */
+
+   :root {
+
+    /* ==========================
+       Brand Colors
+    ========================== */
+
+    --color-primary: #2E7D32;
+    --color-secondary: #1976D2;
+    --color-accent: #E67E22;
+
+    --color-text: #2B2B2B;
+    --color-text-light: #6B7280;
+
+    --color-background: #FFFFFF;
+    --color-surface: #F8FAFC;
+
+    --color-border: #E5E7EB;
+
+    /* ==========================
+       Typography
+    ========================== */
+
+    --font-heading:
+        "Inter",
+        "Segoe UI",
+        sans-serif;
+
+    --font-body:
+        "Inter",
+        "Segoe UI",
+        sans-serif;
+
+    /* ==========================
+       Font Sizes
+    ========================== */
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.5rem;
+    --text-2xl: 2rem;
+    --text-3xl: 3rem;
+
+    /* ==========================
+       Spacing
+    ========================== */
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+    --space-xxl: 6rem;
+
+    /* ==========================
+       Layout
+    ========================== */
+
+    --container-width: 1200px;
+
+    /* ==========================
+       Radius
+    ========================== */
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    /* ==========================
+       Shadow
+    ========================== */
+
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
+
+}

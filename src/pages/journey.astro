@@ -1,0 +1,55 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Timeline from "../components/common/Timeline.astro";
+import { journey } from "../data/journey";
+---
+
+<MainLayout
+  title="My Journey | AgileSquirrel"
+  description="The professional journey of Sanjay Ujjainkar from industrial energy auditing and embedded systems to software architecture, AWS, AI and sustainability."
+>
+
+  <Header />
+
+  <main>
+
+    <section class="page-intro">
+
+      <div class="container">
+
+        <p class="section-label">
+          Professional Journey
+        </p>
+
+        <h1>
+          From Industry to<br />
+          Digital Engineering
+        </h1>
+
+        <p class="page-intro-text">
+          A journey across industrial engineering, embedded systems,
+          enterprise software, cloud architecture and emerging
+          technologies—with a growing interest in sustainability.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="journey-section">
+
+      <div class="container">
+
+        <Timeline items={journey} />
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <Footer />
+
+</MainLayout>
