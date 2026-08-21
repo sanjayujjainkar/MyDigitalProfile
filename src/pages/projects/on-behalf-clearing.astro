@@ -1,0 +1,612 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="On-Behalf Clearing | AgileSquirrel"
+  description="An event-driven payment clearing solution designed to reduce dependency on end-of-day batch processing."
+>
+
+  <main class="project-page">
+
+    <!-- Hero -->
+    <section class="project-hero">
+      <p class="eyebrow">
+        Payments · Event-Driven Architecture · Java 21
+      </p>
+
+      <h1>On-Behalf Clearing</h1>
+
+      <p class="intro">
+        A near-real-time payment clearing solution designed to reduce
+        dependency on end-of-day batch processing by transforming
+        authorization events into an event-driven clearing workflow.
+      </p>
+    </section>
+
+
+    <!-- Context -->
+    <section class="project-section">
+      <p class="section-label">The Context</p>
+
+      <h2>Authorization happens in seconds. Settlement does not.</h2>
+
+      <p>
+        In a traditional card-present transaction, an ISO 8583 authorization
+        request travels from the point of sale through the payment network to
+        the issuing bank.
+      </p>
+
+      <p>
+        The issuing bank performs checks such as card validity, available
+        balance, account status and other authorization controls before
+        returning an approval response.
+      </p>
+
+      <p>
+        The merchant can then complete the sale and the customer can leave
+        with their goods within seconds.
+      </p>
+
+      <p>
+        However, transaction authorization and the actual clearing and
+        settlement of funds are separate processes.
+      </p>
+    </section>
+
+
+    <!-- Challenge -->
+    <section class="project-section">
+      <p class="section-label">The Challenge</p>
+
+      <h2>Approval was real-time. Clearing remained batch-driven.</h2>
+
+      <p>
+        Traditionally, merchants aggregated approved transactions and
+        generated a batch file at the end of the day for clearing and
+        settlement.
+      </p>
+
+      <p>
+        This introduced a delay between the time a transaction was approved
+        and the time the clearing process was initiated. Funds could therefore
+        reach the merchant only after the subsequent settlement cycle.
+      </p>
+
+      <p>
+        The batch-based model also created operational dependencies around
+        end-of-day processing, reconciliation complexity and limited
+        visibility into the processing status of individual transactions.
+      </p>
+    </section>
+
+
+    <!-- Approach -->
+    <section class="project-section">
+      <p class="section-label">The Approach</p>
+
+      <h2>Initiating clearing from the transaction event</h2>
+
+      <p>
+        The idea behind On-Behalf Clearing was to move the initiation of
+        clearing closer to the authorization event rather than waiting for
+        the merchant's end-of-day batch process.
+      </p>
+
+      <p>
+        Transaction events were recorded in the Journal, which acted as the
+        single source of truth and published relevant events to Kafka.
+      </p>
+
+      <p>
+        OBC consumed the authorization-response events, transformed them into
+        the canonical Nexus message format and initiated downstream clearing
+        processing through an event-driven workflow.
+      </p>
+
+      <p>
+        In effect, the platform performed part of the clearing initiation
+        on behalf of the merchant, reducing dependency on merchant-side
+        batch aggregation.
+      </p>
+    </section>
+
+
+    <!-- Architecture -->
+    <section class="project-section architecture-section">
+      <p class="section-label">How It Worked</p>
+
+      <h2>Event-driven clearing architecture</h2>
+
+      <p>
+        The solution combined transaction journaling, Kafka-based event
+        processing, message transformation, temporary persistence and
+        acknowledgement-based recovery into a resilient processing flow.
+      </p>
+
+      <figure class="architecture-figure">
+
+        <img
+          src="/images/projects/on-behalf-clearing/obc-system-architecture.png"
+          alt="Conceptual architecture of the On-Behalf Clearing payment processing system"
+        />
+
+        <figcaption>
+          Conceptual / Reference Representation of the On-Behalf Clearing architecture
+        </figcaption>
+
+      </figure>
+    </section>
+
+
+    <!-- System Flow -->
+
+    <section class="project-section system-flow-section">
+
+    <p class="section-label">System Flow</p>
+
+    <h2>From authorization event to clearing acknowledgement</h2>
+
+    <p class="system-flow-intro">
+        OBC transformed the traditional batch-oriented clearing process into an
+        event-driven flow. Once an authorization response was recorded at the
+        switching layer, the relevant transaction event could enter the clearing
+        pipeline without waiting for an end-of-day batch.
+    </p>
+
+    <ol class="system-flow-list">
+
+        <li>
+        <strong>Journal and Event Publication</strong>
+
+        <span>
+            Authorization-response transaction events were recorded in the Journal,
+            which acted as the single source of truth for transaction activity.
+            The Journal published the relevant 0110 authorization-response events
+            to Kafka for downstream processing.
+        </span>
+        </li>
+
+        <li>
+        <strong>OBC Consumes the Authorization Event</strong>
+
+        <span>
+            The OBC application consumed the relevant authorization-response events
+            from Kafka and initiated downstream clearing processing without waiting
+            for the merchant's traditional end-of-day batch cycle.
+        </span>
+        </li>
+
+        <li>
+        <strong>Transform to Nexus Canonical Format</strong>
+
+        <span>
+            OBC transformed the ISO 8583 authorization-response message into the
+            Nexus canonical message format required by the downstream clearing
+            component, mapping the relevant fields according to the defined
+            ISO and Nexus message mappings.
+        </span>
+        </li>
+
+        <li>
+        <strong>Durable Staging in PostgreSQL</strong>
+
+        <span>
+            Before sending the transformed Nexus message downstream, OBC temporarily
+            persisted it in PostgreSQL. This provided a durability checkpoint and
+            recovery point for messages that had been created but were still awaiting
+            successful downstream processing.
+        </span>
+        </li>
+
+        <li>
+        <strong>Publish to the Nexus Processing Pipeline</strong>
+
+        <span>
+            OBC published the transformed Nexus message to a Kafka topic, where it
+            was consumed by the downstream Nexus component for clearing-related
+            processing.
+        </span>
+        </li>
+
+        <li>
+        <strong>Process and Acknowledge</strong>
+
+        <span>
+            After processing the message, Nexus published a success or failure
+            acknowledgement to a dedicated Kafka acknowledgement topic. OBC consumed
+            this acknowledgement to determine whether the downstream processing had
+            completed successfully.
+        </span>
+        </li>
+
+        <li>
+        <strong>Confirm, Clean Up or Retry</strong>
+
+        <span>
+            When a successful acknowledgement was received, OBC removed the
+            corresponding pending message from PostgreSQL. If an acknowledgement was
+            not received within the defined timeout window of 10 seconds, OBC's
+            background reconciliation process identified the pending message and
+            automatically re-published it for processing.
+        </span>
+
+        <span>
+            This self-healing retry mechanism provided resilience against transient
+            failures involving downstream processing or message delivery, without
+            requiring manual intervention.
+        </span>
+        </li>
+
+    </ol>
+
+    </section>
+
+
+    <!-- Resilience -->
+    <section class="project-section">
+      <p class="section-label">Reliability By Design</p>
+
+      <h2>Persistence, acknowledgement and recovery</h2>
+
+      <p>
+        Publishing a message to a downstream component was not treated as
+        the end of the processing lifecycle. OBC maintained temporary state
+        in PostgreSQL until a corresponding acknowledgement was received.
+      </p>
+
+      <p>
+        When a successful acknowledgement arrived, the corresponding record
+        was removed from PostgreSQL.
+      </p>
+
+      <p>
+        OBC also performed a background sweep to identify messages that were
+        still awaiting acknowledgement after the configured acknowledgement
+        window.
+      </p>
+
+      <p>
+        Messages without a timely acknowledgement were automatically
+        re-published for processing, allowing the system to recover from
+        transient failures without manual intervention.
+      </p>
+    </section>
+
+
+    <!-- Engineering Contribution -->
+    <!-- My Contribution -->
+<section class="project-section contribution-section">
+
+  <p class="section-label">My Contribution</p>
+
+  <h2>Technical ownership from architecture through delivery</h2>
+
+  <p>
+    As Technical Manager, I owned the end-to-end technical design and
+    helped drive the project from architecture through implementation
+    and delivery.
+  </p>
+
+  <ul class="contribution-list">
+
+    <li>
+      Architected the full message flow — from switch-layer interception
+      through Kafka to the Nexus clearing component.
+    </li>
+
+    <li>
+      Defined Kafka topology, including broker considerations, topic
+      partitioning strategy and consumer group design to support
+      throughput and fault isolation.
+    </li>
+
+    <li>
+      Designed the resiliency model using PostgreSQL staging,
+      acknowledgement timeout and automatic retry mechanisms to create
+      a self-recovering processing flow.
+    </li>
+
+    <li>
+      Led technical alignment across junior and senior engineers on a
+      business-critical, low-tolerance-for-error payment processing system.
+    </li>
+
+    <li>
+      Drove execution from technical design through implementation,
+      testing and delivery.
+    </li>
+
+  </ul>
+
+</section>
+
+
+    <!-- Result -->
+    <section class="project-section">
+      <p class="section-label">Result</p>
+
+      <h2>From batch dependency to event-driven processing</h2>
+
+      <p>
+        The solution enabled the clearing workflow to be initiated from
+        transaction events rather than relying entirely on the merchant's
+        end-of-day batch aggregation process.
+      </p>
+
+      <p>
+        The event-driven architecture introduced greater visibility into
+        transaction processing and reduced dependency on a single batch
+        processing cycle.
+      </p>
+
+      <p>
+        The combination of Kafka-based processing, temporary persistence,
+        acknowledgement tracking and automated retry provided a resilient
+        mechanism for handling transactions awaiting downstream confirmation.
+      </p>
+    </section>
+
+
+    <!-- Learning -->
+    <section class="project-section learning-section">
+      <p class="section-label">What I Learned</p>
+
+      <h2>Designing for recovery, not just the happy path</h2>
+
+      <p>
+        This project strengthened my understanding of distributed,
+        event-driven architecture and the importance of designing systems
+        around failure scenarios rather than assuming successful delivery.
+      </p>
+
+      <p>
+        The technical challenge was not simply transforming one payment
+        message into another. It was ensuring that messages could be tracked,
+        recovered and retried when downstream acknowledgement was delayed or
+        unavailable.
+      </p>
+
+      <p>
+        It also reinforced the importance of early architectural decisions
+        around Kafka topics, consumer groups, persistence and recovery
+        mechanisms, as these decisions have a significant impact on
+        throughput, resilience and operational behaviour.
+      </p>
+
+      <p>
+        Above all, the project helped shape my approach to solution
+        architecture: understanding the complete business flow, identifying
+        failure points and designing a system that can recover safely when
+        things do not follow the expected path.
+      </p>
+    </section>
+
+
+    <!-- Footer navigation -->
+    <section class="project-navigation">
+
+      <a href="/projects" class="back-link">
+        ← Back to Projects
+      </a>
+
+    </section>
+
+  </main>
+
+</MainLayout>
+
+
+<style>
+
+  .project-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px 100px;
+  }
+
+  .project-page > section {
+    padding: 0;
+  }
+
+  .project-hero {
+    max-width: 850px;
+    margin-bottom: 70px;
+  }
+
+  .eyebrow,
+  .section-label {
+    color: var(--color-accent);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .project-hero h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05;
+    margin: 0 0 28px;
+  }
+
+  .intro {
+    font-size: 1.35rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    max-width: 760px;
+  }
+
+  .project-section {
+    margin-bottom: 70px;
+  }
+
+  .project-section h2 {
+    font-size: clamp(1.9rem, 3vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0 0 24px;
+    max-width: 850px;
+  }
+
+  .project-section p {
+    max-width: 820px;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+  }
+
+  .architecture-section {
+    text-align: center;
+  }
+
+  .architecture-section .section-label,
+  .architecture-section h2 {
+    text-align: left;
+  }
+
+  .architecture-section > p:not(.section-label) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .architecture-figure {
+    margin: 55px auto 0;
+  }
+
+  .architecture-figure img {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  .architecture-figure figcaption {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  /* System Flow */
+
+  .system-flow-section {
+  max-width: 900px;
+}
+
+.system-flow-intro {
+  max-width: 820px;
+  margin-bottom: 40px;
+}
+
+.system-flow-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: system-flow;
+}
+
+.system-flow-list li {
+  counter-increment: system-flow;
+  position: relative;
+  padding-left: 75px;
+  margin-bottom: 34px;
+}
+
+.system-flow-list li::before {
+  content: "0" counter(system-flow);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.system-flow-list strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: var(--color-text);
+}
+
+.system-flow-list span {
+  display: block;
+  max-width: 820px;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+  /* Contribution */
+
+  .contribution-section {
+  max-width: 900px;
+}
+
+.contribution-list {
+  margin: 30px 0 0;
+  padding-left: 1.4rem;
+}
+
+.contribution-list li {
+  margin-bottom: 18px;
+  padding-left: 8px;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.contribution-list li::marker {
+  color: var(--color-accent);
+}
+
+  .learning-section {
+    padding-top: 20px;
+  }
+
+  .project-navigation {
+    border-top: 1px solid var(--color-border);
+    padding-top: 35px;
+  }
+
+  .back-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 700px) {
+
+    .project-page {
+      padding: 55px 20px 70px;
+    }
+
+    .project-hero {
+      margin-bottom: 75px;
+    }
+
+    .project-section {
+      margin-bottom: 75px;
+    }
+
+    .contribution-grid,
+    .flow-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-hero h1 {
+      font-size: 3rem;
+    }
+
+  }
+
+</style>
