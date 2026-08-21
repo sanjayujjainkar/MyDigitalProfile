@@ -1,0 +1,259 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Contact | AgileSquirrel"
+  description="Get in touch with Sanjay Ujjainkar to discuss software architecture, cloud, AI, energy efficiency and sustainable technology."
+>
+
+  <main class="contact-page">
+
+    <section class="contact-hero">
+
+      <div class="contact-photo-wrapper">
+        <img
+          src="/images/sanjay-ujjainkar.jpg"
+          alt="Sanjay Ujjainkar"
+          class="contact-photo"
+        />
+      </div>
+
+      <div class="contact-content">
+
+        <p class="section-label">Get in Touch</p>
+
+        <h1>Let's connect</h1>
+
+        <p class="intro">
+          I'm always interested in conversations around software architecture,
+          cloud technologies, AI, energy efficiency and sustainable innovation.
+        </p>
+
+        <p>
+          Whether you'd like to discuss an interesting technology challenge,
+          architecture, a potential collaboration or opportunities at the
+          intersection of technology and sustainability, I'd be happy to connect.
+        </p>
+
+        <div class="contact-links">
+
+          <a
+            href="mailto:sanjay_j_u@yahoo.com"
+            class="contact-link primary"
+          >
+            <span class="contact-icon">✉</span>
+            <span>
+              <strong>Email Me</strong>
+              <small>sanjay_j_u@yahoo.com</small>
+            </span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/sanjay-ujjainkar-54120415/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-link"
+          >
+            <span class="contact-icon">in</span>
+            <span>
+              <strong>Connect on LinkedIn</strong>
+              <small>View my professional profile</small>
+            </span>
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="contact-footer">
+
+      <p class="section-label">Areas of Interest</p>
+
+      <div class="interest-tags">
+        <span>Software Architecture</span>
+        <span>Cloud & AWS</span>
+        <span>AI & Intelligent Systems</span>
+        <span>Energy Efficiency</span>
+        <span>Sustainable Technology</span>
+      </div>
+
+    </section>
+
+  </main>
+
+</MainLayout>
+
+
+<style>
+
+  .contact-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px 100px;
+  }
+
+  .contact-hero {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-photo-wrapper {
+    width: 100%;
+  }
+
+  .contact-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    border-radius: 18px;
+    border: 1px solid var(--color-border);
+  }
+
+  .section-label {
+    color: var(--color-accent);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05;
+    margin: 0 0 28px;
+  }
+
+  .intro {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 22px;
+  }
+
+  .contact-content > p:not(.section-label):not(.intro) {
+    max-width: 700px;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 35px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    max-width: 480px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    color: var(--color-text);
+    text-decoration: none;
+
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .contact-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+  }
+
+  .contact-link.primary {
+    border-color: var(--color-accent);
+  }
+
+  .contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+
+    font-weight: 700;
+    font-size: 1.1rem;
+
+    flex-shrink: 0;
+  }
+
+  .contact-link span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .contact-link strong {
+    font-size: 1rem;
+  }
+
+  .contact-link small {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .contact-footer {
+    margin-top: 100px;
+    padding-top: 45px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .interest-tags span {
+    padding: 10px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+
+  @media (max-width: 800px) {
+
+    .contact-page {
+      padding: 55px 20px 70px;
+    }
+
+    .contact-hero {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .contact-photo-wrapper {
+      max-width: 320px;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+    }
+
+  }
+
+</style>
