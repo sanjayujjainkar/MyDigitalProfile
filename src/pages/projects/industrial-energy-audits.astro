@@ -52,58 +52,56 @@ import MainLayout from "../../layouts/MainLayout.astro";
     </section>
 
 
-    <!-- Inspection Experience -->
-    <section class="project-section">
+    <!-- Field Experience -->
+    <section class="project-section field-experience">
 
-      <p class="section-label">Industrial Inspection</p>
+    <div class="field-experience-content">
 
-      <h2>Understanding boiler and process systems from the inside</h2>
+        <div class="field-experience-text">
 
-      <p>
-        I was involved in the inspection of industrial boilers ranging from
-        approximately 10 TPH to 50 TPH capacity, along with associated steam,
-        pumping and mechanical systems.
-      </p>
+        <p class="section-label">Industrial Field Experience</p>
 
-      <p>
-        A boiler rated at 1 TPH is capable of converting approximately
-        1,000 kg of water into 1,000 kg of steam per hour. Working with
-        higher-capacity industrial systems gave me early exposure to the
-        scale of energy consumption involved in process industries.
-      </p>
+        <h2>From boiler inspection to energy-efficiency improvement</h2>
 
-      <ul class="experience-list">
+        <p>
+            During the early years of my career, I worked with an energy audit
+            firm where I was involved in inspection of industrial boilers and
+            process plants under the guidance of an authorized boiler inspector.
+        </p>
 
-        <li>
-          Inspected industrial boilers and associated process equipment.
-        </li>
+        <p>
+            The work involved visiting manufacturing plants, inspecting large
+            industrial boilers, examining boiler components and steam
+            distribution systems, and identifying opportunities to improve
+            energy efficiency and operational performance.
+        </p>
 
-        <li>
-          Examined boiler chambers and internal surfaces for rusting,
-          mineral scaling and visible signs of deterioration or cracking.
-        </li>
+        <p>
+            I worked with boilers ranging from approximately
+            <strong> 10 TPH to 50 TPH</strong> and gained hands-on exposure to
+            boiler operation, steam systems, mechanical valves, insulation and
+            maintenance practices.
+        </p>
 
-        <li>
-          Participated in end-to-end inspection of boiler operation and
-          associated mechanical systems.
-        </li>
+        </div>
 
-        <li>
-          Checked the operation of pressure-related safety mechanisms
-          and mechanical valves.
-        </li>
 
-        <li>
-          Inspected steam transfer systems and associated piping for
-          potential energy losses.
-        </li>
+        <figure class="field-experience-image">
 
-        <li>
-          Participated in periodic and annual maintenance activities
-          across industrial plants.
-        </li>
+        <img
+            src="/images/projects/energy-audit/boiler-inspection-sanchi-dairy.jpg"
+            alt="Industrial boiler and steam system in a dairy processing plant"
+            loading="lazy"
+        />
 
-      </ul>
+        <figcaption>
+            Industrial boiler and steam distribution system — representative
+            of the environments encountered during early energy-audit work.
+        </figcaption>
+
+        </figure>
+
+    </div>
 
     </section>
 
@@ -434,25 +432,49 @@ import MainLayout from "../../layouts/MainLayout.astro";
     max-width: 820px;
   }
 
-  .project-section {
-    margin-bottom: 70px;
-    max-width: 900px;
-  }
+    .field-experience-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    }
 
-  .project-section h2 {
-    font-size: clamp(1.9rem, 3vw, 2.4rem);
-    line-height: 1.2;
-    margin: 0 0 24px;
-    max-width: 850px;
-  }
+    .field-experience-text {
+    max-width: 700px;
+    }
 
-  .project-section p {
-    max-width: 820px;
-    font-size: 1.08rem;
-    line-height: 1.75;
+    .field-experience-text strong {
+    color: var(--color-text);
+    }
+
+    .field-experience-image {
+    margin: 0;
+    }
+
+    .field-experience-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid var(--color-border);
+    }
+
+    .field-experience-image figcaption {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    line-height: 1.5;
     color: var(--color-text-muted);
-    margin-bottom: 16px;
+    font-style: italic;
+    }
+
+@media (max-width: 768px) {
+
+  .field-experience-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
   }
+
+}
 
   .experience-list {
     margin: 28px 0 0;
