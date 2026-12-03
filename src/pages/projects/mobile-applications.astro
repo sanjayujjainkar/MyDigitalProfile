@@ -1,0 +1,851 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Mobile Applications & Digital Platforms | AgileSquirrel"
+  description="Selected mobile and digital platform work across banking, connected vehicles, OTT media and Android applications."
+>
+  <main class="mobile-page">
+
+    <!-- Hero -->
+    <section class="mobile-intro">
+      <p class="section-label">Career Journey · 2009–2020</p>
+
+      <h1>Mobile Applications & Digital Platforms</h1>
+
+      <p class="intro-text">
+        A decade of experience building and leading mobile and digital
+        application solutions across banking, payments, connected vehicles,
+        media, healthcare and other domains.
+      </p>
+
+      <p class="intro-text secondary">
+        This phase of my career moved beyond individual applications into
+        connected systems — integrating mobile devices with backend services,
+        payment networks, embedded devices, telemetry platforms and eventually
+        cloud infrastructure.
+      </p>
+    </section>
+
+
+    <!-- Evolution -->
+    <section class="journey-context">
+      <p class="section-label">The Evolution</p>
+
+      <h2>From mobile experiences to connected platforms</h2>
+
+      <p>
+        Mobile applications became an important part of my engineering journey
+        because they brought together several areas of technology at the same
+        time — user experience, APIs, databases, security, connected devices
+        and distributed communication.
+      </p>
+
+      <p>
+        The projects below represent some of the experiences that shaped my
+        transition from application-focused engineering toward broader
+        solution architecture and connected systems.
+      </p>
+
+      <div class="evolution-flow">
+        <span>Mobile Applications</span>
+        <span>→</span>
+        <span>Secure APIs</span>
+        <span>→</span>
+        <span>Connected Devices</span>
+        <span>→</span>
+        <span>Distributed Systems</span>
+        <span>→</span>
+        <span>Cloud</span>
+      </div>
+    </section>
+
+
+    <!-- Featured Projects -->
+    <section class="featured-projects">
+
+      <div class="section-heading">
+        <p class="section-label">Featured Projects</p>
+        <h2>Selected work</h2>
+      </div>
+
+
+      <!-- Project 1 -->
+      <article class="mobile-project">
+
+        <div class="project-header">
+          <p class="project-number">01</p>
+
+          <div>
+            <p class="project-category">
+              Banking · Digital Payments · NFC
+            </p>
+
+            <h3>Digital Payment Wallet</h3>
+          </div>
+        </div>
+
+        <p>
+          An Android-based digital payment wallet that allowed customers to
+          manage payment cards and use their mobile device for POS payments.
+        </p>
+
+        <p>
+          The application downloaded the customer's eligible banking
+          information and payment cards into a secure digital wallet. Cards
+          were displayed through a carousel interface, with sensitive card
+          numbers masked from the user.
+        </p>
+
+        <div class="architecture-box">
+          <p class="architecture-label">High-Level Flow</p>
+
+          <div class="architecture-flow">
+            Customer
+            <span>→</span>
+            Android Wallet
+            <span>→</span>
+            NFC / Token
+            <span>→</span>
+            POS
+          </div>
+        </div>
+
+        <h4>Security & Technology</h4>
+
+        <ul>
+          <li>
+            Biometric authentication and application lock for access to the
+            wallet.
+          </li>
+          <li>
+            Sensitive card information stored in encrypted SQLite storage.
+          </li>
+          <li>
+            Tap & Pay functionality using NFC and a token associated with the
+            selected default card.
+          </li>
+          <li>
+            Rooted/jailbroken device detection to protect application
+            integrity.
+          </li>
+          <li>
+            Secure communication using TLS 1.2 together with an application
+            level encryption mechanism.
+          </li>
+        </ul>
+
+        <p class="scope-note">
+          <strong>Payment network scope:</strong>
+          The POS-to-acquirer, Mastercard and issuer-bank authorization flow
+          was downstream of the mobile wallet and outside the application's
+          primary scope.
+        </p>
+
+        <h4>My Contribution</h4>
+
+        <ul>
+          <li>
+            Requirements analysis and mobile/server solution design.
+          </li>
+          <li>
+            Designed API request and response structures between the mobile
+            application and backend services.
+          </li>
+          <li>
+            Worked on data security at rest and in transit.
+          </li>
+          <li>
+            Designed the Tap & Pay / NFC interaction.
+          </li>
+          <li>
+            Worked on biometric authentication and device integrity controls.
+          </li>
+          <li>
+            Contributed to the overall technical direction of the solution.
+          </li>
+        </ul>
+
+        <div class="project-tags">
+          <span>Android</span>
+          <span>NFC</span>
+          <span>Digital Wallet</span>
+          <span>Security</span>
+          <span>Payments</span>
+        </div>
+
+      </article>
+
+
+      <!-- Project 2 -->
+      <article class="mobile-project">
+
+        <div class="project-header">
+          <p class="project-number">02</p>
+
+          <div>
+            <p class="project-category">
+              IoT · Connected Vehicles · Telematics
+            </p>
+
+            <h3>Connected Vehicle & Fleet Management</h3>
+          </div>
+        </div>
+
+        <p>
+          A connected-vehicle solution developed for fleet management, enabling
+          vehicle health and driving information to be collected from an
+          embedded device and presented through a mobile application.
+        </p>
+
+        <p>
+          The embedded device was connected to the vehicle through the
+          OBD-II port and communicated with the Android application over
+          Bluetooth. The device periodically transmitted JSON telemetry
+          containing vehicle and operational information.
+        </p>
+
+        <div class="architecture-box">
+          <p class="architecture-label">Connected Vehicle Flow</p>
+
+          <div class="architecture-flow">
+            Vehicle
+            <span>→</span>
+            OBD-II
+            <span>→</span>
+            Embedded Device
+            <span>→</span>
+            Bluetooth
+            <span>→</span>
+            Android App
+            <span>→</span>
+            Backend APIs
+          </div>
+        </div>
+
+        <h4>Telemetry & Application</h4>
+
+        <p>
+          The application received periodic JSON payloads from the embedded
+          device, parsed the information and presented useful vehicle
+          information to users. Data was also sent to backend services for
+          storage, analysis and reporting.
+        </p>
+
+        <p>
+          The telemetry included information such as vehicle start/stop
+          activity, load factor, engine health, oil status, fuel level and
+          geographical location.
+        </p>
+
+        <h4>My Contribution</h4>
+
+        <ul>
+          <li>
+            Architected the connected-vehicle mobile application.
+          </li>
+          <li>
+            Designed the Bluetooth communication and application/device
+            interface.
+          </li>
+          <li>
+            Finalized communication protocols between the embedded device and
+            mobile application.
+          </li>
+          <li>
+            Designed API integration between the mobile application and
+            backend services.
+          </li>
+          <li>
+            Managed coordination with the external embedded-device development
+            team.
+          </li>
+          <li>
+            Participated in field testing and solution validation.
+          </li>
+          <li>
+            Worked on regulatory and compliance considerations for the target
+            market.
+          </li>
+          <li>
+            Led technical discussions, code reviews and engineering practices
+            within the team.
+          </li>
+        </ul>
+
+        <div class="project-tags">
+          <span>Android</span>
+          <span>IoT</span>
+          <span>OBD-II</span>
+          <span>Bluetooth</span>
+          <span>Telemetry</span>
+          <span>Fleet Management</span>
+        </div>
+
+      </article>
+
+
+      <!-- Project 3 -->
+      <article class="mobile-project">
+
+        <div class="project-header">
+          <p class="project-number">03</p>
+
+          <div>
+            <p class="project-category">
+              Cybage Pvt Ltd., Pune · Technical Architect · June 2018 – December 2019
+            </p>
+
+            <h3>MobiTV OTT Application</h3>
+          </div>
+        </div>
+
+        <p>
+          MobiTV was an Android-based TV application that enabled users to
+          access GUIDE, Video on Demand (VOD) and live streaming content.
+        </p>
+
+        <p>
+          The application was hosted on AWS Cloud and marked my first
+          hands-on exposure to AWS cloud architecture and operations.
+        </p>
+
+        <div class="architecture-box">
+          <p class="architecture-label">AWS Environment</p>
+
+          <div class="architecture-flow">
+            Android TV Application
+            <span>→</span>
+            Backend Services
+            <span>→</span>
+            AWS Cloud
+          </div>
+
+          <div class="architecture-services">
+            <span>CloudFront</span>
+            <span>Lambda</span>
+            <span>CloudWatch</span>
+            <span>Caching</span>
+          </div>
+        </div>
+
+        <h4>Account Synchronization</h4>
+
+        <p>
+          The same TV account could be accessed through the mobile application,
+          browser and TV. This created a requirement to synchronize user
+          activity across different devices using the same account.
+        </p>
+
+        <p>
+          For example, when a user marked a video as a favourite on one device,
+          that activity needed to be reflected on the other applications using
+          the same account.
+        </p>
+
+        <div class="sync-box">
+
+          <div class="sync-flow">
+            Mobile
+            <span>↔</span>
+            Pub/Sub Broker
+            <span>↔</span>
+            Browser / TV
+          </div>
+
+          <p>
+            User activity was propagated between clients through a Pub/Sub
+            broker to maintain account-level synchronization.
+          </p>
+
+        </div>
+
+        <h4>My Contribution</h4>
+
+        <ul>
+          <li>
+            Managed AWS workloads for the OTT application, including
+            CloudFront, Lambda, CloudWatch and caching.
+          </li>
+          <li>
+            Worked on application performance, availability and scalability.
+          </li>
+          <li>
+            Resolved critical issues involving AWS Alexa/Lambda integrations.
+          </li>
+          <li>
+            Collaborated with the DevOps team on feature handover, operational
+            readiness and runbook creation.
+          </li>
+          <li>
+            Enhanced product stability and resilience through critical fixes.
+          </li>
+          <li>
+            Designed the Account Synchronization feature across mobile,
+            browser and TV clients.
+          </li>
+        </ul>
+
+        <div class="project-tags">
+          <span>AWS</span>
+          <span>CloudFront</span>
+          <span>Lambda</span>
+          <span>CloudWatch</span>
+          <span>OTT</span>
+          <span>Pub/Sub</span>
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- Other Mobile Experience -->
+    <section class="other-work">
+
+      <p class="section-label">Additional Experience</p>
+
+      <h2>Other mobile applications</h2>
+
+      <p>
+        Alongside the featured projects above, I worked on a broader portfolio
+        of Android applications across different business domains.
+      </p>
+
+      <div class="other-grid">
+        <span>News Applications</span>
+        <span>Insurance Quotation</span>
+        <span>Job Search</span>
+        <span>Healthcare</span>
+        <span>Child Tracking</span>
+      </div>
+
+      <p>
+        My responsibilities included customer requirement analysis, API and
+        database design, proof of concepts, effort estimation, code reviews,
+        RFP and SOW preparation, commercial quotations, application releases,
+        stakeholder communication and post-release stabilization.
+      </p>
+
+    </section>
+
+
+    <!-- Career Impact -->
+    <section class="closing">
+
+      <p class="section-label">What This Phase Shaped</p>
+
+      <h2>Thinking beyond the application</h2>
+
+      <p>
+        These projects expanded my perspective from mobile application
+        development toward complete connected solutions. They brought together
+        secure transactions, APIs, embedded devices, telemetry, distributed
+        communication, cloud services and operational considerations.
+      </p>
+
+      <p>
+        The experience became an important foundation for my later work in
+        enterprise architecture, AWS Cloud, data engineering, IoT and
+        connected systems.
+      </p>
+
+    </section>
+
+
+    <!-- Footer Navigation -->
+    <footer class="page-footer">
+
+      <a href="/projects">← Back to Projects</a>
+
+      <a href="/">AgileSquirrel Home</a>
+
+    </footer>
+
+  </main>
+</MainLayout>
+
+
+<style>
+  .mobile-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-xxl) 0;
+  }
+
+  .mobile-intro {
+    padding-bottom: var(--space-xl);
+  }
+
+  .section-label {
+    margin: 0 0 var(--space-sm);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+
+  h1 {
+    max-width: 950px;
+    margin: 0 0 var(--space-lg);
+    font-size: clamp(3rem, 6vw, 4.8rem);
+    line-height: 1.05;
+  }
+
+  .intro-text {
+    max-width: 850px;
+    margin: 0 0 var(--space-md);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+  }
+
+  .intro-text.secondary {
+    font-size: 1.05rem;
+  }
+
+
+  /* Evolution */
+
+  .journey-context {
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xxl);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+  }
+
+  .journey-context h2 {
+    margin: 0 0 var(--space-md);
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+
+  .journey-context p:not(.section-label) {
+    max-width: 850px;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+  }
+
+  .evolution-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: var(--space-lg);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .evolution-flow span:not(:nth-child(even)) {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+  }
+
+
+  /* Featured Projects */
+
+  .section-heading {
+    margin-bottom: var(--space-xl);
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    font-size: 2.4rem;
+  }
+
+  .mobile-project {
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+  }
+
+  .project-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  .project-number {
+    flex-shrink: 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-orange);
+  }
+
+  .project-category {
+    margin: 0 0 var(--space-sm);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-orange);
+  }
+
+  .mobile-project h3 {
+    margin: 0;
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+
+  .mobile-project p {
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+  }
+
+  .mobile-project h4 {
+    margin: var(--space-xl) 0 var(--space-sm);
+    font-size: 1.15rem;
+  }
+
+  .mobile-project ul {
+    margin: 0;
+    padding-left: 1.3rem;
+  }
+
+  .mobile-project li {
+    margin-bottom: 0.7rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+
+  /* Architecture */
+
+  .architecture-box {
+    margin: var(--space-xl) 0;
+    padding: var(--space-lg);
+    border-left: 4px solid var(--color-green);
+    background: var(--color-surface);
+  }
+
+  .architecture-label {
+    margin: 0 0 var(--space-md) !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .architecture-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .architecture-flow span {
+    color: var(--color-green);
+    font-size: 1.1rem;
+  }
+
+  .architecture-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--space-md);
+  }
+
+  .architecture-services span {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+
+  /* Scope note */
+
+  .scope-note {
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--color-orange);
+    font-size: 0.95rem;
+  }
+
+
+  /* Synchronization */
+
+  .sync-box {
+    margin: var(--space-lg) 0;
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+  }
+
+  .sync-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    font-weight: 700;
+  }
+
+  .sync-flow span {
+    color: var(--color-green);
+    font-size: 1.2rem;
+  }
+
+  .sync-box p {
+    margin: var(--space-md) 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+
+  /* Tags */
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: var(--space-xl);
+  }
+
+  .project-tags span {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+  }
+
+
+  /* Other Work */
+
+  .other-work {
+    padding: var(--space-xl);
+    margin-top: var(--space-xxl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .other-work h2 {
+    margin: 0 0 var(--space-md);
+    font-size: 2rem;
+  }
+
+  .other-work > p:not(.section-label) {
+    max-width: 850px;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+  }
+
+  .other-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: var(--space-lg) 0;
+  }
+
+  .other-grid span {
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+
+
+  /* Closing */
+
+  .closing {
+    max-width: 850px;
+    padding: var(--space-xxl) 0;
+  }
+
+  .closing h2 {
+    margin: 0 0 var(--space-md);
+    font-size: 2.4rem;
+    line-height: 1.25;
+  }
+
+  .closing p:not(.section-label) {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+
+
+  /* Footer */
+
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .page-footer a {
+    color: var(--color-green);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .page-footer a:hover {
+    text-decoration: underline;
+  }
+
+
+  /* Mobile */
+
+  @media (max-width: 768px) {
+
+    .mobile-page {
+      padding: var(--space-xl) 1.25rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    .mobile-project,
+    .journey-context,
+    .other-work {
+      padding: var(--space-lg);
+    }
+
+    .project-header {
+      gap: var(--space-md);
+    }
+
+    .mobile-project h3 {
+      font-size: 1.8rem;
+    }
+
+    .architecture-flow {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .architecture-flow span {
+      transform: rotate(90deg);
+    }
+
+    .sync-flow {
+      flex-direction: column;
+    }
+
+    .sync-flow span {
+      transform: rotate(90deg);
+    }
+
+    .evolution-flow {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .evolution-flow span:nth-child(even) {
+      transform: rotate(90deg);
+    }
+
+    .page-footer {
+      flex-direction: column;
+    }
+  }
+</style>
