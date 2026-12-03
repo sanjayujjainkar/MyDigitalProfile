@@ -103,6 +103,20 @@ import MainLayout from "../../layouts/MainLayout.astro";
 
     </div>
 
+      <figure class="inspection-photo">
+
+        <img
+          src="/images/projects/energy-audit/dhar-textile-boiler.jpg"
+          alt="Boiler inspection and energy auditing at Textile Mills"
+          loading="lazy"
+        />
+
+        <figcaption>
+          Textile Mills Ltd. — Annual boiler inspection and energy auditing.
+        </figcaption>
+
+      </figure>
+
     </section>
 
 
@@ -218,6 +232,20 @@ import MainLayout from "../../layouts/MainLayout.astro";
             improve flow characteristics and reduce unnecessary load on the
             system.
           </p>
+
+          <figure class="efficiency-image">
+
+            <img
+              src="/images/projects/energy-audit/normex-energy-efficient-valve.jpg"
+              alt="Normex energy efficient valve used for improving industrial flow efficiency"
+              loading="lazy"
+            />
+
+            <figcaption>
+              Normex Energy Efficient Valve — a solution aimed at reducing energy loss.
+            </figcaption>
+
+          </figure>
 
         </article>
 
@@ -467,6 +495,27 @@ import MainLayout from "../../layouts/MainLayout.astro";
     font-style: italic;
     }
 
+    .inspection-photo {
+    max-width: 850px;
+    margin: 45px auto 0;
+    }
+
+    .inspection-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      border: 1px solid var(--color-border);
+    }
+
+    .inspection-photo figcaption {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+
 @media (max-width: 768px) {
 
   .field-experience-content {
@@ -504,6 +553,27 @@ import MainLayout from "../../layouts/MainLayout.astro";
     border-left: 3px solid var(--color-accent);
     padding-left: 28px;
   }
+
+    .efficiency-image {
+    margin: 25px 0 0;
+    max-width: 650px;
+    }
+
+    .efficiency-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--color-border);
+    }
+
+    .efficiency-image figcaption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
 
   .efficiency-list h3 {
     margin: 0 0 12px;
