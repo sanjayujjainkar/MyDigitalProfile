@@ -1,0 +1,923 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Morrisons Loyalty Data Processing Platform | AgileSquirrel"
+  description="AWS data processing and event-driven integration architecture for Morrisons loyalty transactions from Travel and Insurance partners."
+>
+  <main class="project-page">
+
+    <!-- Hero -->
+    <section class="project-intro">
+      <p class="section-label">Cloud · Data Engineering · Event-Driven Architecture · 2025</p>
+
+      <h1>Morrisons Loyalty Data Processing Platform</h1>
+
+      <p class="intro-text">
+        An AWS-based data processing platform designed to integrate loyalty
+        transactions from Morrisons partners and deliver earned loyalty points
+        into the Morrisons loyalty ecosystem while also making transaction data
+        available for analytics.
+      </p>
+
+      <p class="intro-text secondary">
+        The solution integrated two different partner channels — Travel through
+        Expedia and Insurance through Hood Group — and normalized their
+        transaction data into a common event-driven processing pipeline.
+      </p>
+    </section>
+
+
+    <!-- Business Context -->
+    <section class="context-section">
+
+      <p class="section-label">Business Context</p>
+
+      <h2>Extending Morrisons More Points</h2>
+
+      <p>
+        Morrisons planned to enhance its loyalty programme by offering
+        additional More Points for purchases made through partner services
+        such as Travel and Insurance.
+      </p>
+
+      <p>
+        The solution needed to periodically collect partner transactions,
+        identify the loyalty points associated with Morrisons customers,
+        process the records reliably and deliver them to the existing loyalty
+        platform.
+      </p>
+
+    </section>
+
+
+    <!-- Architecture -->
+    <section class="architecture-section">
+
+      <p class="section-label">Solution Architecture</p>
+
+      <h2>Two ingestion channels, one processing model</h2>
+
+      <p>
+        Although Expedia and Hood Insurance provided data through different
+        integration mechanisms, both pipelines converted partner transactions
+        into individual JSON records and then used the same event-driven
+        downstream processing pattern.
+      </p>
+
+      <div class="architecture-diagram">
+
+        <div class="source-row">
+
+          <div class="architecture-node">
+            <strong>Expedia Travel</strong>
+            <span>Partner API</span>
+          </div>
+
+          <div class="architecture-node">
+            <strong>Hood Insurance</strong>
+            <span>SFTP / CSV</span>
+          </div>
+
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <div class="architecture-node highlight">
+          <strong>AWS S3</strong>
+          <span>Transaction Data</span>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <div class="architecture-node">
+          <strong>Pre-processing Lambda</strong>
+          <span>Parse · Transform · Create JSON</span>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <div class="architecture-node">
+          <strong>SNS</strong>
+          <span>Event Distribution</span>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <div class="fanout">
+
+          <div class="fanout-path">
+
+            <div class="architecture-node">
+              <strong>SQS</strong>
+              <span>Queue</span>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="architecture-node">
+              <strong>Lambda</strong>
+              <span>Transaction Processing</span>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="architecture-node">
+              <strong>Apigee</strong>
+              <span>/point/v2</span>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="architecture-node">
+              <strong>Eagle Eye</strong>
+              <span>Loyalty Points</span>
+            </div>
+
+          </div>
+
+
+          <div class="fanout-path">
+
+            <div class="architecture-node">
+              <strong>SQS</strong>
+              <span>Queue</span>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="architecture-node">
+              <strong>Lambda</strong>
+              <span>Data Processing</span>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="architecture-node">
+              <strong>BigQuery</strong>
+              <span>Analytics Data</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Travel -->
+    <section class="pipeline-section">
+
+      <div class="pipeline-number">01</div>
+
+      <p class="section-label">Partner Pipeline · Travel</p>
+
+      <h2>Expedia Travel</h2>
+
+      <p>
+        The Travel integration consumed transaction data from Expedia through
+        its partner API.
+      </p>
+
+      <div class="architecture-image">
+        <img
+            src="/images/projects/morrisons/expedia-data-pipeline.png"
+            alt="Morrisons Expedia Travel loyalty data processing architecture"
+        />
+        <p class="image-caption">
+            Expedia Travel — loyalty transaction data processing pipeline
+        </p>
+      </div>
+
+      <div class="step-list">
+
+        <div class="step">
+          <strong>1. Scheduled Trigger</strong>
+          <span>
+            An Amazon EventBridge rule periodically triggered the processing
+            Lambda.
+          </span>
+        </div>
+
+        <div class="step">
+          <strong>2. Partner API</strong>
+          <span>
+            The Lambda invoked the Expedia Travel API and received transaction
+            and loyalty-point information.
+          </span>
+        </div>
+
+        <div class="step">
+          <strong>3. Data Extraction</strong>
+          <span>
+            The Lambda parsed the API response and extracted loyalty points and
+            other relevant customer transaction details.
+          </span>
+        </div>
+
+        <div class="step">
+          <strong>4. S3</strong>
+          <span>
+            Individual transaction records were converted into JSON files and
+            stored in Amazon S3.
+          </span>
+        </div>
+
+        <div class="step">
+          <strong>5. Event Distribution</strong>
+          <span>
+            The transaction records were published through SNS and delivered
+            to SQS queues for downstream processing.
+          </span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Insurance -->
+    <section class="pipeline-section">
+
+      <div class="pipeline-number">02</div>
+
+      <p class="section-label">Partner Pipeline · Insurance</p>
+
+      <h2>Hood Insurance</h2>
+
+      <p>
+        The Insurance integration used SFTP rather than an API. The partner
+        provided transaction information as CSV files.
+      </p>
+
+      <div class="architecture-image">
+        <img
+            src="/images/projects/morrisons/hood-insurance-data-pipeline.png"
+            alt="Morrisons Hood Insurance loyalty data processing architecture"
+        />
+        <p class="image-caption">
+            Hood Insurance — loyalty transaction data processing pipeline
+        </p>
+      </div>
+
+      <div class="step-list">
+
+        <div class="step">
+          <strong>1. Scheduled Trigger</strong>
+          <span>
+            An Amazon EventBridge rule periodically initiated the integration
+            process.
+          </span>
+        </div>
+
+        <div class="step">
+          <strong>2. SFTP</strong>
+          <span>
+            Transaction data was retrieved from Hood Insurance through SFTP.
+          </span>
+        </div>
+
+        <div class="step">
+          <strong>3. Raw Data in S3</strong>
+          <span>
+            The CSV file received from the partner was copied directly into
+            Amazon S3.
+          </span>
+        </div>
+
+        <div class="step">
+          <strong>4. Pre-processing Lambda</strong>
+          <span>
+            A Lambda function parsed the CSV, extracted loyalty points and
+            relevant customer transaction information, and generated
+            individual JSON records.
+          </span>
+        </div>
+
+        <div class="step">
+          <strong>5. Event Distribution</strong>
+          <span>
+            The JSON records were published through SNS and distributed to
+            SQS-based downstream processing paths.
+          </span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Fanout -->
+    <section class="fanout-section">
+
+      <p class="section-label">Event-Driven Processing</p>
+
+      <h2>One transaction, two downstream purposes</h2>
+
+      <p>
+        Once transaction records were normalized and published to SNS, the
+        event was distributed through SQS to two independent processing paths.
+      </p>
+
+      <div class="purpose-grid">
+
+        <article class="purpose-card">
+
+          <p class="purpose-number">01</p>
+
+          <h3>Loyalty Points</h3>
+
+          <p>
+            The first processing path consumed the transaction through SQS,
+            invoked a Lambda function and called the Apigee
+            <strong>/point/v2</strong> API.
+          </p>
+
+          <div class="mini-flow">
+            SQS → Lambda → Apigee → Eagle Eye
+          </div>
+
+          <p>
+            Apigee acted as the integration layer for the existing loyalty
+            platform.
+          </p>
+
+        </article>
+
+
+        <article class="purpose-card">
+
+          <p class="purpose-number">02</p>
+
+          <h3>Analytics</h3>
+
+          <p>
+            The second processing path independently consumed the transaction
+            and uploaded the transaction JSON into BigQuery.
+          </p>
+
+          <div class="mini-flow">
+            SQS → Lambda → BigQuery
+          </div>
+
+          <p>
+            This provided a separate path for transaction data to support
+            downstream analytics and reporting.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- Contribution -->
+    <section class="contribution-section">
+
+      <p class="section-label">My Contribution</p>
+
+      <h2>Solution Architect</h2>
+
+      <ul class="contribution-list">
+
+        <li>
+          Analysed business and integration requirements and designed the
+          end-to-end data processing architecture.
+        </li>
+
+        <li>
+          Designed the AWS solution with focus on scalability, performance,
+          reliability and data security.
+        </li>
+
+        <li>
+          Designed the integration approach for both API-based Expedia Travel
+          data and SFTP-based Hood Insurance data.
+        </li>
+
+        <li>
+          Designed the event-driven processing model using S3, SNS, SQS and
+          Lambda.
+        </li>
+
+        <li>
+          Designed the two downstream processing paths for loyalty-point
+          processing and BigQuery analytics.
+        </li>
+
+        <li>
+          Worked on the Apigee gateway changes and exposed new
+          <strong>/point/v2</strong> APIs as an integration wrapper for the
+          downstream loyalty platform.
+        </li>
+
+        <li>
+          Contributed to the development of the Lambda functions responsible
+          for partner-data preprocessing and transaction processing.
+        </li>
+
+        <li>
+          Coordinated deployments across development and production
+          environments.
+        </li>
+
+        <li>
+          Created the Technical Design Document (TDD), conducted technical
+          walkthroughs with the customer and supported the design sign-off.
+        </li>
+
+      </ul>
+
+    </section>
+
+
+    <!-- Architecture Thinking -->
+    <section class="architecture-thinking">
+
+      <p class="section-label">Architecture Perspective</p>
+
+      <h2>Why this architecture matters</h2>
+
+      <div class="thinking-grid">
+
+        <div>
+          <h3>Decoupled</h3>
+          <p>
+            SNS and SQS separate data ingestion from downstream processing,
+            allowing individual components to evolve independently.
+          </p>
+        </div>
+
+        <div>
+          <h3>Scalable</h3>
+          <p>
+            Lambda-based processing and queue-based consumption allow the
+            solution to handle varying transaction volumes without tightly
+            coupling producers and consumers.
+          </p>
+        </div>
+
+        <div>
+          <h3>Reusable</h3>
+          <p>
+            Different partner interfaces can converge into a common normalized
+            transaction-processing model.
+          </p>
+        </div>
+
+        <div>
+          <h3>Multiple Consumers</h3>
+          <p>
+            The SNS/SQS fanout pattern allows the same transaction event to
+            serve both operational loyalty processing and analytics use cases.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Technology -->
+    <section class="technology-section">
+
+      <p class="section-label">Technology</p>
+
+      <div class="technology-tags">
+        <span>AWS Lambda</span>
+        <span>Amazon S3</span>
+        <span>Amazon EventBridge</span>
+        <span>Amazon SNS</span>
+        <span>Amazon SQS</span>
+        <span>Apigee</span>
+        <span>BigQuery</span>
+        <span>REST API</span>
+        <span>SFTP</span>
+        <span>JSON</span>
+        <span>CSV</span>
+        <span>Event-Driven Architecture</span>
+      </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="page-footer">
+
+      <a href="/projects">← Back to Projects</a>
+
+      <a href="/">AgileSquirrel Home</a>
+
+    </footer>
+
+  </main>
+</MainLayout>
+
+
+<style>
+  .project-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-xxl) 0;
+  }
+
+  .project-intro {
+    padding-bottom: var(--space-xxl);
+  }
+
+  .section-label {
+    margin: 0 0 var(--space-sm);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+
+  h1 {
+    max-width: 950px;
+    margin: 0 0 var(--space-lg);
+    font-size: clamp(3rem, 6vw, 4.8rem);
+    line-height: 1.05;
+  }
+
+  .intro-text {
+    max-width: 850px;
+    margin: 0 0 var(--space-md);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+  }
+
+  .intro-text.secondary {
+    font-size: 1.05rem;
+  }
+
+
+  /* Context */
+
+  .context-section {
+    max-width: 850px;
+    padding: var(--space-xl) 0;
+    margin-bottom: var(--space-xxl);
+  }
+
+  .context-section h2,
+  .architecture-section h2,
+  .fanout-section h2,
+  .contribution-section h2,
+  .architecture-thinking h2 {
+    margin: 0 0 var(--space-md);
+    font-size: 2.4rem;
+    line-height: 1.25;
+  }
+
+  .context-section p:not(.section-label),
+  .architecture-section > p:not(.section-label),
+  .fanout-section > p:not(.section-label) {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+
+
+  /* Architecture */
+
+  .architecture-section {
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xxl);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+  }
+
+    .architecture-image {
+    margin: var(--space-xl) 0;
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    }
+
+    .architecture-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    }
+
+    .image-caption {
+    margin: var(--space-md) 0 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    }
+
+.image-caption {
+  margin: var(--space-md) 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  }
+
+  .architecture-diagram {
+    margin-top: var(--space-xl);
+    text-align: center;
+  }
+
+  .source-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+  }
+
+  .architecture-node {
+    min-width: 170px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface);
+  }
+
+  .architecture-node strong {
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  .architecture-node span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .architecture-node.highlight {
+    border-color: var(--color-green);
+  }
+
+  .flow-arrow {
+    margin: 0.7rem 0;
+    color: var(--color-green);
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .fanout {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+    margin-top: var(--space-lg);
+  }
+
+  .fanout-path {
+    padding: var(--space-lg);
+    border: 1px dashed var(--color-border);
+    border-radius: 12px;
+  }
+
+  .fanout-path .architecture-node {
+    margin: 0 auto;
+  }
+
+
+  /* Pipelines */
+
+  .pipeline-section {
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+  }
+
+  .pipeline-number {
+    margin: 0 0 var(--space-sm);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-orange);
+  }
+
+  .pipeline-section h2 {
+    margin: 0 0 var(--space-md);
+    font-size: 2.2rem;
+  }
+
+  .pipeline-section > p:not(.section-label):not(.pipeline-number) {
+    max-width: 850px;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+  }
+
+  .step-list {
+    margin-top: var(--space-xl);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: var(--space-lg);
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .step:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .step strong {
+    font-size: 0.9rem;
+  }
+
+  .step span {
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+  }
+
+
+  /* Fanout */
+
+  .fanout-section {
+    padding: var(--space-xxl) 0;
+  }
+
+  .purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+    margin-top: var(--space-xl);
+  }
+
+  .purpose-card {
+    padding: var(--space-xl);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+  }
+
+  .purpose-number {
+    margin: 0 0 var(--space-sm);
+    font-weight: 700;
+    color: var(--color-orange);
+  }
+
+  .purpose-card h3 {
+    margin: 0 0 var(--space-md);
+    font-size: 1.6rem;
+  }
+
+  .purpose-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  .mini-flow {
+    margin: var(--space-lg) 0;
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--color-green);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+
+  /* Contribution */
+
+  .contribution-section {
+    max-width: 900px;
+    padding: var(--space-xl) 0;
+  }
+
+  .contribution-list {
+    margin: var(--space-lg) 0 0;
+    padding-left: 1.3rem;
+  }
+
+  .contribution-list li {
+    margin-bottom: 0.8rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+
+  /* Architecture Thinking */
+
+  .architecture-thinking {
+    padding: var(--space-xxl) 0;
+  }
+
+  .thinking-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+    margin-top: var(--space-xl);
+  }
+
+  .thinking-grid div {
+    padding: var(--space-lg);
+    border-top: 2px solid var(--color-border);
+  }
+
+  .thinking-grid h3 {
+    margin: 0 0 var(--space-sm);
+    font-size: 1.25rem;
+  }
+
+  .thinking-grid p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+
+  /* Technology */
+
+  .technology-section {
+    padding: var(--space-xl) 0;
+  }
+
+  .technology-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: var(--space-lg);
+  }
+
+  .technology-tags span {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+  }
+
+
+  /* Footer */
+
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: var(--space-xl);
+    margin-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .page-footer a {
+    color: var(--color-green);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .page-footer a:hover {
+    text-decoration: underline;
+  }
+
+
+  /* Mobile */
+
+  @media (max-width: 768px) {
+
+    .project-page {
+      padding: var(--space-xl) 1.25rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    .architecture-section,
+    .pipeline-section,
+    .purpose-card {
+      padding: var(--space-lg);
+    }
+
+    .source-row,
+    .fanout {
+      grid-template-columns: 1fr;
+      flex-direction: column;
+    }
+
+    .source-row {
+      display: flex;
+    }
+
+    .fanout {
+      display: grid;
+    }
+
+    .step {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .purpose-grid,
+    .thinking-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .page-footer {
+      flex-direction: column;
+    }
+  }
+</style>
