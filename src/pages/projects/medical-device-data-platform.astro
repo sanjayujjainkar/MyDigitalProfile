@@ -1,0 +1,457 @@
+
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="Medical Device Data Platform | AgileSquirrel"
+  description="AWS event-driven modernization of a medical device data platform using Java 21, Spark, EMR, Glue and parallel RDS loading."
+>
+  <main class="project-detail">
+    <header class="project-header">
+      <p class="eyebrow">HEALTHCARE · DATA ENGINEERING · AWS</p>
+      <h1>Medical Device Data Platform</h1>
+      <h2>Event-Driven Modernization on AWS</h2>
+
+      <p class="project-intro">
+        Modernizing a medical device telemetry data platform on AWS by
+        replacing file-polling-based ingestion with event-driven processing,
+        optimizing Spark workloads and improving database loading performance.
+      </p>
+
+      <div class="project-meta">
+        <div>
+          <span>Role</span>
+          <strong>Solution Architect</strong>
+        </div>
+        <div>
+          <span>Domain</span>
+          <strong>Healthcare / Medical Imaging</strong>
+        </div>
+        <div>
+          <span>Duration</span>
+          <strong>8 months · Ongoing</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="impact-section">
+      <h2>Performance Improvements</h2>
+      <p class="section-intro">
+        Modernization delivered measurable improvements in both data
+        processing and database loading.
+      </p>
+
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <strong>60%</strong>
+          <h3>Faster EMR Processing</h3>
+          <p>Batch of 10 TAR files reduced from 30 minutes to 12 minutes.</p>
+        </article>
+
+        <article class="metric-card">
+          <strong>70%</strong>
+          <h3>Faster RDS Loading</h3>
+          <p>Glue-to-RDS loading reduced from 10 minutes to 3 minutes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Business &amp; Technical Context</h2>
+      <p>
+        Medical imaging devices such as MRI, CT, Ultrasound and X-ray
+        systems generate device telemetry, patient-related vital readings
+        and machine operating logs.
+      </p>
+      <p>
+        The platform processes this data for downstream storage, analytics
+        and reporting. The existing pipeline relied on intermediate file
+        staging, scheduled polling and sequential database loading.
+        These mechanisms introduced processing delays and operational
+        overhead as data volumes increased.
+      </p>
+    </section>
+
+    <section>
+      <h2>Original Architecture</h2>
+      <p>
+        In the original design, a device integration agent collected
+        device data and placed files on EFS. An EC2-based polling process
+        periodically bundled the files into TAR archives and transferred
+        them to S3. Lambda initiated the Step Functions workflow, which
+        orchestrated EMR processing and subsequent data loading.
+      </p>
+
+      <div class="architecture-image">
+        <img
+          src="/images/projects/medical-device-data-platform/original-architecture.png"
+          alt="Original medical device data processing architecture on AWS"
+          loading="lazy"
+        />
+        <p class="image-caption">
+          Original architecture — EFS staging, EC2 polling and batch processing
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Modernization Approach</h2>
+      <p>
+        The modernization focused on removing ingestion delays,
+        improving processing efficiency and addressing the database
+        loading bottleneck.
+      </p>
+
+      <div class="modernization-table">
+        <div class="comparison-row comparison-heading">
+          <div>Area</div>
+          <div>Earlier Design</div>
+          <div>Modernized Design</div>
+        </div>
+
+        <div class="comparison-row">
+          <div><strong>Ingestion</strong></div>
+          <div>EFS staging and EC2 polling</div>
+          <div>Direct ingestion into S3</div>
+        </div>
+
+        <div class="comparison-row">
+          <div><strong>Triggering</strong></div>
+          <div>Scheduled file polling</div>
+          <div>S3 event, Lambda and Step Functions</div>
+        </div>
+
+        <div class="comparison-row">
+          <div><strong>Processing</strong></div>
+          <div>EMR Spark processing using Python UDFs</div>
+          <div>Modernized Spark processing using Java</div>
+        </div>
+
+        <div class="comparison-row">
+          <div><strong>Runtime</strong></div>
+          <div>Java 11</div>
+          <div>Java 21</div>
+        </div>
+
+        <div class="comparison-row">
+          <div><strong>Database loading</strong></div>
+          <div>Sequential file loading into RDS</div>
+          <div>Parallel loading of multiple files</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Modernized Target Architecture</h2>
+      <p>
+        The revised architecture uses S3 as the ingestion point.
+        S3 events trigger Lambda and Step Functions, which orchestrate
+        the EMR processing workflow. Processed data is stored in S3
+        and loaded into downstream data stores.
+      </p>
+
+      <div class="architecture-image">
+        <img
+          src="/images/projects/medical-device-data-platform/modernized-architecture.png"
+          alt="Modernized event-driven medical device data platform architecture on AWS"
+          loading="lazy"
+        />
+        <p class="image-caption">
+          Target architecture — event-driven ingestion and optimized data processing
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Architecture Decisions</h2>
+      <ul class="decision-list">
+        <li>
+          <strong>Event-driven ingestion:</strong>
+          Replaced scheduled polling with S3 event notifications to
+          initiate processing when data arrives.
+        </li>
+        <li>
+          <strong>Workflow orchestration:</strong>
+          Used AWS Step Functions to coordinate processing workflows
+          and provide visibility into execution.
+        </li>
+        <li>
+          <strong>Spark modernization:</strong>
+          Modernized EMR Spark processing and upgraded the Java runtime
+          to Java 21.
+        </li>
+        <li>
+          <strong>Parallel database loading:</strong>
+          Addressed sequential RDS loading as a bottleneck by enabling
+          multiple files to be loaded concurrently.
+        </li>
+        <li>
+          <strong>VPC separation:</strong>
+          Maintained separation between the device-facing integration
+          agent environment and the data processing environment.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>My Contribution</h2>
+      <ul class="contribution-list">
+        <li>
+          Assessed the existing data pipeline and identified
+          ingestion, processing and database-loading bottlenecks.
+        </li>
+        <li>
+          Designed the target event-driven AWS architecture to
+          simplify ingestion and reduce operational dependencies.
+        </li>
+        <li>
+          Guided the modernization of EMR Spark processing and
+          Java runtime upgrade to Java 21.
+        </li>
+        <li>
+          Designed the parallel loading approach to improve
+          Glue-to-RDS performance.
+        </li>
+        <li>
+          Provided solution architecture guidance across the
+          modernization and performance optimization activities.
+        </li>
+      </ul>
+    </section>
+
+    <section class="technology-section">
+      <h2>Technology Stack</h2>
+      <div class="technology-list">
+        <span>AWS S3</span>
+        <span>AWS Lambda</span>
+        <span>Step Functions</span>
+        <span>Amazon EMR</span>
+        <span>Apache Spark</span>
+        <span>AWS Glue</span>
+        <span>Amazon RDS</span>
+        <span>Amazon Redshift</span>
+        <span>Java 21</span>
+        <span>Amazon VPC</span>
+      </div>
+    </section>
+
+    <footer class="project-footer">
+      <a href="/projects">← Back to Projects</a>
+    </footer>
+  </main>
+</MainLayout>
+
+<style>
+  .project-detail {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .project-header {
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .eyebrow {
+    color: var(--color-green);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  h1 {
+    margin: var(--space-md) 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+  }
+
+  .project-header h2 {
+    color: var(--color-text-secondary);
+    font-size: 1.35rem;
+    font-weight: 500;
+  }
+
+  .project-intro {
+    max-width: 760px;
+    margin-top: var(--space-lg);
+    font-size: 1.12rem;
+    line-height: 1.8;
+  }
+
+  .project-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+
+  .project-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .project-meta span {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+  }
+
+  .project-meta strong {
+    font-size: 0.95rem;
+  }
+
+  section {
+    margin-top: var(--space-xxl);
+  }
+
+  section h2 {
+    margin-bottom: var(--space-md);
+    font-size: 1.55rem;
+  }
+
+  section p,
+  .decision-list,
+  .contribution-list {
+    line-height: 1.8;
+  }
+
+  .section-intro {
+    color: var(--color-text-secondary);
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+
+  .metric-card {
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+  }
+
+  .metric-card > strong {
+    color: var(--color-green);
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .metric-card h3 {
+    margin: var(--space-sm) 0;
+  }
+
+  .metric-card p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .architecture-image {
+    margin: var(--space-xl) 0;
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+  }
+
+  .architecture-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .image-caption {
+    margin: var(--space-md) 0 0;
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+  }
+
+  .modernization-table {
+    margin-top: var(--space-lg);
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+  }
+
+  .comparison-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1.4fr;
+    min-width: 620px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .comparison-row:last-child {
+    border-bottom: none;
+  }
+
+  .comparison-row > div {
+    padding: var(--space-md);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .comparison-heading {
+    background: var(--color-surface);
+    font-weight: 700;
+  }
+
+  .decision-list,
+  .contribution-list {
+    padding-left: 1.3rem;
+  }
+
+  .decision-list li,
+  .contribution-list li {
+    margin-bottom: var(--space-md);
+    padding-left: 0.3rem;
+  }
+
+  .technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: var(--space-lg);
+  }
+
+  .technology-list span {
+    padding: 8px 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-surface);
+    font-size: 0.88rem;
+  }
+
+  .project-footer {
+    margin-top: var(--space-xxl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .project-footer a {
+    color: var(--color-green);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .project-meta {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .architecture-image {
+      padding: var(--space-sm);
+    }
+  }
+</style>
