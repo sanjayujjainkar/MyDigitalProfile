@@ -1,0 +1,164 @@
+
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Knowledge | AgileSquirrel"
+  description="Explore knowledge areas across cloud architecture, enterprise systems, AI, IoT and sustainable technology."
+>
+  <main class="knowledge-page">
+
+    <header class="knowledge-header">
+      <p class="section-label">Knowledge & Exploration</p>
+      <h1>Areas of Knowledge</h1>
+      <p class="intro">
+        Exploring technology, architecture and engineering concepts
+        that connect the digital and physical worlds.
+      </p>
+    </header>
+
+    <section class="knowledge-list">
+
+      <article class="knowledge-item">
+        <span class="knowledge-number">01</span>
+        <div>
+          <h2>Cloud & AWS Architecture</h2>
+          <p>
+            Cloud-native solutions, AWS services, serverless architecture,
+            data engineering, scalability and cloud modernization.
+          </p>
+        </div>
+      </article>
+
+      <article class="knowledge-item">
+        <span class="knowledge-number">02</span>
+        <div>
+          <h2>Enterprise Architecture</h2>
+          <p>
+            Java, microservices, event-driven architecture, Kafka,
+            enterprise integration, system design, security and resilience.
+          </p>
+        </div>
+      </article>
+
+      <article class="knowledge-item">
+        <span class="knowledge-number">03</span>
+        <div>
+          <h2>AI & Intelligent Systems</h2>
+          <p>
+            Generative AI, large language models, RAG, AI agents
+            and practical applications of intelligent systems.
+          </p>
+        </div>
+      </article>
+
+      <article class="knowledge-item">
+        <span class="knowledge-number">04</span>
+        <div>
+          <h2>IoT & Industry 4.0</h2>
+          <p>
+            Connected devices, telemetry, industrial digitalization,
+            digital twins, automation and AWS IoT TwinMaker.
+          </p>
+        </div>
+      </article>
+
+      <article class="knowledge-item">
+        <span class="knowledge-number">05</span>
+        <div>
+          <h2>Energy & Sustainability</h2>
+          <p>
+            Industrial energy efficiency, sustainable technology,
+            energy optimization, digitalization and environmental impact.
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+</MainLayout>
+
+<style>
+  .knowledge-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 80px 24px 100px;
+  }
+
+  .knowledge-header {
+    max-width: 750px;
+    margin-bottom: 55px;
+  }
+
+  .section-label {
+    color: var(--color-accent);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0 0 24px;
+  }
+
+  .intro {
+    font-size: 1.25rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+  }
+
+  .knowledge-list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .knowledge-item {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 20px;
+    padding: 30px 10px;
+    border-bottom: 1px solid var(--color-border);
+    align-items: start;
+  }
+
+  .knowledge-number {
+    color: var(--color-accent);
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding-top: 4px;
+  }
+
+  .knowledge-item h2 {
+    font-size: 1.35rem;
+    margin: 0 0 10px;
+  }
+
+  .knowledge-item p {
+    max-width: 750px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 600px) {
+    .knowledge-page {
+      padding: 55px 20px 70px;
+    }
+
+    .knowledge-item {
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      padding: 25px 4px;
+    }
+
+    .knowledge-item h2 {
+      font-size: 1.15rem;
+    }
+  }
+</style>
